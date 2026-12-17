@@ -1,0 +1,5 @@
+{
+  "name": "视频特效歌词字幕工具 · video-subtitle-fx",
+  "description": "透明通道歌词字幕特效工作台：支持手写逐笔（KanjiVG 笔顺）、电影/极简/设计/动态/氛围组合排版、时间轴音频波形对齐、点拍打点与透明层导出。",
+  "requestFramePermissions": []
+}

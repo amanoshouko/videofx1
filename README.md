@@ -1,11 +1,29 @@
-<div align="center">
+# 视频特效歌词字幕工具 · video-subtitle-fx
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+面向歌词视频（MV / AMV / 翻唱 / 短视频）的特效字幕工作台（React + Vite + TypeScript Web 版）。
 
-  <h1>Built with AI Studio</h2>
+## 主要功能
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **三栏工作台 + 波形时间轴**：深色石墨主题，左侧「逐句 / 原文」歌词编辑器、中央实时预览画布（支持视频导入、演示画布、透明棋盘格预览、循环本句、专注预览）、右侧「样式 / 本句」参数检查器、底部音频波形与字幕分段拖拽时间轴。
+- **实时 KanjiVG 逐笔手写引擎**：内置 6,697 字真实 KanjiVG 笔顺矢量数据（`/assets/kanjivg.json.gz`），支持「日记 / 夏日 / 情绪」三种笔迹预设、逐笔书写、跨字连笔、自然运笔、清墨 / 干笔 / 柔光 / 颗粒质感。
+- **9 套风格库（`Ctrl+G`）**：悬停动画预览、单击套用、支持 `Ctrl+Z` 撤销，涵盖手写（日记 / 夏日 / 情绪）、电影、极简（竖排）、设计排版（错落层次）、动态文字（斜排弹入）、氛围（光尘聚字 + 墨散）、常规字幕。
+- **单句独立覆盖**：支持 `@style=...`、`@x=...`、`@y=...`、`@angle=...`、`@size=...`、`@hl=...` 行尾语法，可视化修改后自动回写歌词原文。
+- **点拍与波形对齐**：支持边播放边按空格「点拍」打时间点、全局时间偏移、时间轴分段裁剪/吸附/分割，以及基于音频波形能量跃变的「自动对齐」。
+- **工程与导出（`Ctrl+E`）**：兼容 `subtitle-studio/1` 项目 JSON 导入/导出；支持在浏览器内导出透明通道 **PNG 序列 ZIP**、**VP9 WebM 透明/合成预览视频**，以及 CLI 兼容的 **`subs.json`** 渲染配置。
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 本地运行
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+服务默认监听 `http://localhost:3000`。
+
+## 校验与构建
+
+```bash
+npx tsx --test src/core/lyrics.test.ts
+npm run lint
+npm run build
+```
